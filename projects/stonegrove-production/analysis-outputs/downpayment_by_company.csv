@@ -1,0 +1,21 @@
+Company,ApprovedJobs,PctJobsWithPayment,MedianDeposit_PctOfContract,PctFirstPaymentBeforeApproval_CONFOUNDED,Note
+Guns N' Hoses,454,82,50,43,
+Moss Roofing,298,84,40,8,
+Integrity Roofing,284,97,30,76,
+A-R Roofing LLC,256,62,51,6,
+McClellands Contracting & Roofing,217,93,33,26,
+Lifetime Roofing,147,90,40,7,
+TEC Western PA,97,71,45,20,
+Ace Pro Roofing,95,96,20,32,
+"Ridge Valley Exteriors, Inc. - SWFL Operations",75,56,,0,no ApprovedPriceTotal match in 06 -> deposit% not computable
+The Exterior Company LLC,69,74,34,18,
+Golden Group Construction Corp.,45,96,33,7,
+"Bigfoot Roofing & Construction, LLC",40,38,31,0,
+Arrowhead,34,100,,0,no ApprovedPriceTotal match in 06 -> deposit% not computable
+A-R Roofing - St. Louis,26,65,50,0,
+"Bigfoot Roofing & Construction, LLC - Orlando",20,65,25,15,
+# SOURCE: 13a.csv (JobPayments IsPaid=0 = customer money in) first payment per job vs 06.csv ApprovedPriceTotal; approval date + company from 14d.csv. Window: payments 2025-12-01..2026-07-09; jobs = 14d approved (2026-03-25..2026-07-08).,,,,,
+# MedianDeposit_PctOfContract = median(first customer payment / approved contract) -- ANCHOR-INDEPENDENT and cross-comparable.,,,,,
+# PctFirstPaymentBeforeApproval = CONFOUNDED by approval-stamp placement (same issue as start-speed); NOT a clean deposit-timing metric -- do not rank on it.,,,,,
+# CANCELLATION (from 05.csv x 01e.csv): 652 distinct jobs ever hit a cancel-type status; only 1 of 2289 approved production jobs did -> post-approval cancellation NOT measurable.,,,,,
+# RESCHEDULE (04.csv CDC): retention-limited to ~8 days (2026-06-30..2026-07-08), 2465 order-change rows -> no lifecycle reschedule rate computable.,,,,,

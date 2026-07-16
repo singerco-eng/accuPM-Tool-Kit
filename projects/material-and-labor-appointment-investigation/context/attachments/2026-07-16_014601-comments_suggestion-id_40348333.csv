@@ -1,0 +1,28 @@
+﻿id,body,body_mime_type,state,inappropriate_flags_count,is_admin_comment,created_at,updated_at,links.suggestion.id,links.created_by.id,links.created_by.name,links.created_by.email_address,links.created_by.guid
+45447328,"We need a way to change how the calendar syncs with Google Calendar or have the ability to change who's calendar production jobs are assigned to and show up on. 
+
+We are trying to use an external scheduling calendar that syncs with Google and which then syncs with Acculynx. The problem is that the production jobs are syncing from Acculynx to Google and showing the sales reps as BUSY and not allowing them to accept sales appointments. We have a separate team that handles the installs, not the sales reps. We need a way to either make sure when this syncs with Google that it is showing as FREE / AVAILABLE or a way to choose who's calendar the install is linked to. In our case it needs to show on the A/R owner's calendar and not the Company Rep/Sales Owner.",,published,0,false,2021-12-15 18:21:36,2021-12-15 18:21:36,40348333,6508948625,Front Office - Kaley,info@rooftastic.com,
+45447811,"It seems to me that the sales reps shouldn't see the labor schedule or material delivery schedule on their calendars. They're not the ones who deal with that stuff & it gets in the way of their actual appointments. I'm told the only thing they can do is uncheck those boxes from the left side of the calendar, but in my opinion I think you should be able to choose in settings to not have them on their calendars at all.",,published,0,false,2020-10-21 16:55:26,2020-10-21 16:55:26,40348333,1210238434,Betsy,office@kguardonestop.com,
+45456406,"We have a sales rep that is also an installer/service technician.  When we schedule him on a labor ticket, it shows up on the scheduler, but on the calendar it shows the sales reps name which is different from the labor person.  Need a way to change it so that we don't double book anyone",,published,0,false,2021-12-02 17:03:52,2021-12-02 17:03:52,40348333,6214364154,,RuthT@nufacect.com,
+45499924,There should be a way to change whos calendar the labor ticket is on.  The labor only shows up on the sales reps calendar,,published,0,false,2021-04-07 17:00:27,2021-04-07 17:00:27,40348333,5135098764,,dkara@prominentconstructionllc.com,
+45505138,Allow us to customize what appears in calendar heading for deliveries and labor.,,published,0,false,2020-03-05 16:56:25,2020-03-05 16:56:25,40348333,965874835,Jeff Leach,jleach@senecacreekexteriors.com,
+46130266,it would be nice if we could tag our production team on material deliveries currently it is only the sales rep that gets tagged but it makes more sense for the production team to be able to have that feature auto populate into their calendars as well,,published,0,false,2023-04-06 18:33:27,2023-04-06 18:33:27,40348333,980307085,Matt Godin,mattg@shelter-usa.com,
+46130296,"It would be great to be able to view the production schedule on the main calendar as well. 
+
+Sales Representatives to view their own project material order, delivery date and install dates/crews on their daily calendar
+Management and admin to view the full production schedule as well on the main calendar that syncs with google.",,published,0,false,2023-03-30 20:53:56,2023-03-30 20:53:56,40348333,6358499059,Megan Hughes,megan@openboxroofing.com,
+46227799,"Hello
+
+I need to suggest or request help on the following-
+
+being able to sync all production scheduler events to specified employees calendars. for example the sale rep may see their jobs only from the scheduler reflected on the calendar, but we need all events in the scheduler to show up on specific employee calendars.",,published,0,false,2023-05-25 18:04:39,2023-05-25 18:04:39,40348333,6367466515,,production@openboxroofing.com,
+46534139,"Need to separate the sales appointments and production appointments. Production Orders (Material & Labor) that sync to Google Calendar default to a ""Busy"" status, which causes issues when using scheduling systems and creates availability issues with the sales rep. Google says this is an issue with the AccuLynx integration and needs to be corrected on AccuLynx's side. An easier solution would just to be able to select different calendars that sync to production events.",,published,0,false,2023-08-09 21:16:46,2023-08-09 21:16:46,40348333,6196340145,Parks,matt.parks@5prc.com,
+46543313,I have an appointment for a roof install.  The appointment is added to the job owner's calendar but I also need to be able to add the appointment to the Production Manager's calendar.,,published,0,false,2023-06-12 16:07:22,2023-06-12 16:07:22,40348333,6404611723,Brian Black,office@beaverdamwr.com,
+46780847,When creating or after having created a labor order I would like to be able to include the date on another AccuLynx user's calendar similar to when creating an appointment and being able to add to the calendar of other users.,,published,0,false,2022-10-13 14:57:57,2022-10-13 14:57:57,40348333,5266852632,Aaron Sommerfeld,aaron@revolutionary-roofing.com,
+46824632,"Currently with google calendar sync work orders sync to sales owner and company representative google calendars marking them in google calendar as busy. 
+
+As they are not the ones actually doing the work... they are not ""busy"", they are ""free"". 
+
+If these events synced to google calendar as free we could then use appointment booking programs like Google Workspace or Calendly to allow prospects to book appointments online. 
+
+Unfortunately, since they are always marked busy online booking will never work.",,published,0,false,2023-11-03 14:23:47,2023-11-03 14:23:47,40348333,6412205002,Jess,jessL@turnerhomeimprovement.com,

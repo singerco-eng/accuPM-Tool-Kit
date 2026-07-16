@@ -1,0 +1,5 @@
+seat_tier,accounts,min_seats,max_seats,avg_seats,production_events,reps_hit,prod_events_per_rep
+1.0,25,37,66,51,7807,381,20.5
+2.0,25,67,90,77,6855,642,10.7
+3.0,25,94,139,112,8877,723,12.3
+4.0,25,140,1160,439,27841,2791,10.0

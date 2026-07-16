@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "slug": "stonegrove-production",
+  "name": "StoneGrove Production",
+  "kind": "customer",
+  "status": "active",
+  "narrative": "StoneGrove (AccuLynx account 10748) production-data roll-up: 19 profiled companies out of ~23 in-scope branches, backed by the 01–19 T-SQL reference pulls and the curated analysis-output datasets. Proves the customer-project shape — customer binding, location roll-up, and reference-pull + dataset scoping.",
+  "createdAt": "2026-07-15T04:10:30.490062+00:00",
+  "updatedAt": "2026-07-15T04:10:30.490062+00:00",
+  "customer": {
+    "slug": "stonegrove",
+    "acculynxAccount": "10748"
+  },
+  "features": [],
+  "datasets": [
+    {
+      "displayName": "Master Scorecard",
+      "file": "analysis-outputs/master_scorecard.csv",
+      "tableName": "master_scorecard",
+      "grain": "one row per in-scope company (location)",
+      "source": "derived",
+      "trust": {}
+    },
+    {
+      "displayName": "Company Snapshots",
+      "file": "analysis-outputs/company_snapshots.csv",
+      "tableName": "company_snapshots",
+      "grain": "one row per profiled company",
+      "source": "derived",
+      "trust": {}
+    },
+    {
+      "displayName": "Jobs Per Company",
+      "file": "analysis-outputs/jobs_per_company.csv",
+      "tableName": "jobs_per_company",
+      "grain": "one row per company: order/job counts + orders-per-job",
+      "source": "derived",
+      "trust": {}
+    },
+    {
+      "displayName": "Collection Ratio (authoritative)",
+      "file": "analysis-outputs/collection_ratio_authoritative.csv",
+      "tableName": "collection_ratio_authoritative",
+      "grain": "one row per company: 13a-based collection ratio vs 08 MoneyReceived",
+      "source": "derived",
+      "trust": {
+        "directional_only": true
+      }
+    },
+    {
+      "displayName": "Completion Latency",
+      "file": "analysis-outputs/completion_latency.csv",
+      "tableName": "completion_latency",
+      "grain": "one row per company: lag between completion signals",
+      "source": "derived",
+      "trust": {
+        "directional_only": true
+      }
+    },
+    {
+      "displayName": "Downpayment by Company",
+      "file": "analysis-outputs/downpayment_by_company.csv",
+      "tableName": "downpayment_by_company",
+      "grain": "one row per company: deposit % of contract",
+      "source": "derived",
+      "trust": {
+        "directional_only": true
+      }
+    },
+    {
+      "displayName": "Labor / Material Profile by Company",
+      "file": "analysis-outputs/labor_material_profile_by_company.csv",
+      "tableName": "labor_material_profile_by_company",
+      "grain": "one row per company: labor vs material dollar mix",
+      "source": "derived",
+      "trust": {}
+    },
+    {
+      "displayName": "Estimate Usage by Company",
+      "file": "analysis-outputs/estimate_usage_by_company.csv",
+      "tableName": "estimate_usage_by_company",
+      "grain": "one row per company: estimate adoption + per-job depth",
+      "source": "derived",
+      "trust": {}
+    }
+  ],
+  "pulls": [
+    {
+      "ordinal": "01",
+      "file": "pulls/01-lookups.sql",
+      "humanName": "Reference Lookups — Crews, Trades & Statuses",
+      "sourceTable": "01a-01e",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "02",
+      "file": "pulls/02-orders.sql",
+      "humanName": "Production Orders (master extract)",
+      "sourceTable": "orders",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "03",
+      "file": "pulls/03-order-status-events.sql",
+      "humanName": "Order Status Timeline",
+      "sourceTable": "order_status_events",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "05",
+      "file": "pulls/05-job-statuses.sql",
+      "humanName": "Workflow Status History",
+      "sourceTable": "job_statuses",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "06",
+      "file": "pulls/06-approvals-money.sql",
+      "humanName": "Worksheet Approvals & Contract Money",
+      "sourceTable": "approvals_money",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "08",
+      "file": "pulls/08-job-money-summary.sql",
+      "humanName": "Job Money Summary",
+      "sourceTable": "job_money_summary",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "12",
+      "file": "pulls/12-production-orders.sql",
+      "humanName": "Production Orders View (pre-resolved backbone)",
+      "sourceTable": "production_orders",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "13",
+      "file": "pulls/13-cashcycle-money.sql",
+      "humanName": "Cash-Cycle Money (wide payments + invoices)",
+      "sourceTable": "13a/13b",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "14",
+      "file": "pulls/14-wider-window.sql",
+      "humanName": "Wider-Window Re-Pull (~3.5 months) — current best",
+      "sourceTable": "14a-14f",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "15",
+      "file": "pulls/15-job-classification.sql",
+      "humanName": "Job Classification — Category & Work Type",
+      "sourceTable": "15a-15d",
+      "dialect": "sqlserver",
+      "runnable": false
+    }
+  ],
+  "docs": [
+    {
+      "file": "research/BRIEF.md",
+      "title": "Brief",
+      "kind": "brief"
+    },
+    {
+      "file": "research/STORY.md",
+      "title": "Story",
+      "kind": "story"
+    },
+    {
+      "file": "research/FINDINGS.md",
+      "title": "Findings",
+      "kind": "findings"
+    },
+    {
+      "file": "research/ANALYSIS-PLAN.md",
+      "title": "Analysis Plan",
+      "kind": "plan"
+    },
+    {
+      "file": "research/COMPANY-SNAPSHOTS.md",
+      "title": "Company Snapshots",
+      "kind": "snapshot"
+    }
+  ],
+  "presentations": [
+    {
+      "slug": "stonegrove-production-review",
+      "name": "StoneGrove Production Review",
+      "file": "presentations/stonegrove-production-review.deck.json",
+      "status": "draft"
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "checkpoints/session-checkpoint.md",
+      "updatedAt": "2026-07-16",
+      "note": "Rolling current-state handoff, overwritten each check-in. First entry (2026-07-16) is a backfill synthesized from the research corpus, not a live session."
+    },
+    {
+      "file": "checkpoints/log.md",
+      "updatedAt": "2026-07-16",
+      "note": "Append-only per-session log; ANALYSIS-PLAN.md remains the deep chronological record."
+    }
+  ]
+}

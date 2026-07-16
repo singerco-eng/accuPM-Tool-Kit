@@ -1,0 +1,1 @@
+﻿id,reason,cleared_at,cleared_message,created_at,updated_at,links.suggestion.id,links.user.id,links.created_by.id,links.cleared_by.id,links.user.name,links.user.email_address,links.user.guid,links.created_by.name,links.created_by.email_address,links.created_by.guid,links.cleared_by.name,links.cleared_by.email_address,links.cleared_by.guid

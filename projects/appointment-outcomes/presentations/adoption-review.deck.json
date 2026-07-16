@@ -1,0 +1,97 @@
+[
+  {
+    "id": "s1-title",
+    "layout": "demo-title",
+    "props": {
+      "title": "Appointment Outcomes: Adoption Review",
+      "date": "July 2026"
+    }
+  },
+  {
+    "id": "s2-context",
+    "layout": "demo-standard",
+    "props": {
+      "title": "What we're looking at",
+      "body": "Appointment Outcomes let a company tag each calendar appointment with a result — *Completed*, *No-Show*, *Reschedule*, or their own custom labels. It shipped **March 25, 2026**.\n\n- First read on how the feature is being adopted across the installed base.\n- Aggregate-only data from the new calendar system, as of **July 14, 2026**.\n- Adoption is measured against the calendar-adoption universe of **2,347 companies**."
+    }
+  },
+  {
+    "id": "s3-ramp",
+    "layout": "data-ramp",
+    "props": {
+      "title": "Volume is still accelerating",
+      "caption": "Outcomes applied per month since the March release.",
+      "bars": [
+        { "label": "Mar", "value": 56, "display": "56" },
+        { "label": "Apr", "value": 3284, "display": "3,284" },
+        { "label": "May", "value": 3267, "display": "3,267" },
+        { "label": "Jun", "value": 6105, "display": "6,105", "highlight": true, "note": "+384 first-time cos" },
+        { "label": "Jul", "value": 8300, "display": "~8,300", "projected": true }
+      ],
+      "caveat": "July is a partial month — pacing ~278/day vs June's 204/day (projected), not a closed total."
+    }
+  },
+  {
+    "id": "s4-funnel",
+    "layout": "data-funnel",
+    "props": {
+      "title": "A wide top, a thin bottom",
+      "caption": "From companies creating appointments to habitual outcome users.",
+      "stages": [
+        { "label": "Created calendar events", "value": 8432, "display": "8,432", "sublabel": "companies since March" },
+        { "label": "Tried an outcome", "value": 880, "display": "880", "sublabel": "37% of the 2,347 target" },
+        { "label": "Currently active", "value": 594, "display": "594", "sublabel": "25% of target" },
+        { "label": "Habitual (10+ days)", "value": 96, "display": "96", "sublabel": "~4% of target", "highlight": true }
+      ]
+    }
+  },
+  {
+    "id": "s5-mrr-skew",
+    "layout": "data-value-skew",
+    "props": {
+      "title": "Your biggest customers are the adopters",
+      "caption": "The same active adopters — habitual + light — as a share of accounts vs a share of revenue.",
+      "highlightLabel": "Active adopters",
+      "restLabel": "Everyone else",
+      "rows": [
+        { "label": "Accounts", "pct": 10.4, "pctDisplay": "10%", "valueDisplay": "514 of 4,958 accounts" },
+        { "label": "Revenue (MRR)", "pct": 31.5, "pctDisplay": "32%", "valueDisplay": "$3.3M of $10.4M" }
+      ],
+      "takeaway": "A sliver of accounts — but nearly a third of the revenue. Adoption is landing with your biggest customers.",
+      "footnote": "Deduped by parent account; universe = 4,958 billing-active accounts, $10.41M MRR. “Active adopters” = habitual + light segments."
+    }
+  },
+  {
+    "id": "s6-insights",
+    "layout": "demo-bullets",
+    "props": {
+      "title": "What the data says",
+      "body": "- **Adoption is shallow:** the median company has applied just 2 outcomes ever.\n  - 71% have applied 5 or fewer\n  - 47% of triers used it on exactly one day\n- **Volume concentrates hard:** the top 10 companies drive 43% of all outcomes.\n- **It's landing with the right customers:** 10% of accounts engaged = 32% of MRR; adopters skew larger.\n- **Customization predicts stickiness:** companies that add their own outcomes are 3.4× more likely to become habitual."
+    }
+  },
+  {
+    "id": "s7-use-cases",
+    "layout": "demo-bullets",
+    "props": {
+      "title": "How top users actually use it",
+      "body": "- **Sales-disposition CRM:** power users turn outcomes into a lead-disposition log.\n  - Allstate Exteriors (39 custom outcomes), Batterbee, Grand View\n  - Door-knocking vocabulary in the long tail: DNS, sit, be back, rehash\n- **Completion logging:** the simplest pattern — essentially just “Completed”.\n  - Highest penetration of all, 40–60% of appointments: Hulsey, Kyro, Thomas Quality\n- **Pre-appointment confirmation:** outcomes used off-label as scheduling status.\n  - Barnett (“Confirmed”, “Need to confirm”), Toledo (“Needs Reset”)"
+    }
+  },
+  {
+    "id": "s8-transition",
+    "layout": "demo-transition",
+    "props": {
+      "label": "Where next",
+      "title": "Turn a wide top into a deep middle",
+      "variant": "green"
+    }
+  },
+  {
+    "id": "s9-recommendations",
+    "layout": "demo-bullets",
+    "props": {
+      "title": "Where to push",
+      "body": "- **Expand the default outcomes:** the top patterns — sales dispositions, confirmation statuses — aren't in the seeded trio; ship a few as defaults so the 71% who never customize still get value.\n- **Promote custom outcomes in-app:** an **Appcues** guide for calendar admins — \"you can create your own outcomes\" — targeted at active calendar users still on the defaults.\n- **Fix the first session:** 47% of triers quit after one day; the leaky point of the funnel is product work.\n- **Enterprise relationship management:** work the top-MRR accounts that haven't adopted, plus churned and low-penetration whales like Gurnee ($32.9K MRR, 6.9%)."
+    }
+  }
+]

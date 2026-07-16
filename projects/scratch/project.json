@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "slug": "scratch",
+  "name": "Scratch",
+  "kind": "scratch",
+  "status": "active",
+  "narrative": "Default catch-all project holding the raw, unscoped workbench state.",
+  "createdAt": "2026-07-15T03:46:14.191848+00:00",
+  "updatedAt": "2026-07-15T03:46:14.191848+00:00",
+  "features": [],
+  "datasets": [],
+  "pulls": [],
+  "docs": [],
+  "presentations": [],
+  "connectors": [],
+  "context": [],
+  "checkpoints": []
+}

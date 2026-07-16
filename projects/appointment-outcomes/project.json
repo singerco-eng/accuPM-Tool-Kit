@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "slug": "appointment-outcomes",
+  "name": "Appointment Outcomes",
+  "kind": "feature",
+  "status": "active",
+  "narrative": "Appointment Outcomes platform feature (released 2026-03-25). REFERENCE-ONLY in v1: the 20–23 T-SQL pulls are browsable but not runnable; no datasets, charts, or data-backed docs until the CSV extracts are obtained from the live SQL Server.",
+  "createdAt": "2026-07-15T04:10:30.490062+00:00",
+  "updatedAt": "2026-07-15T04:10:30.490062+00:00",
+  "feature": {
+    "slug": "appointment-outcomes"
+  },
+  "features": [],
+  "datasets": [],
+  "pulls": [
+    {
+      "ordinal": "20a",
+      "file": "pulls/20a-appointment-outcomes-summary.sql",
+      "humanName": "Appointment Outcomes — Platform Adoption & Volume",
+      "sourceTable": "(headline)",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "20b",
+      "file": "pulls/20b-appointment-outcomes-by-company.sql",
+      "humanName": "Appointment Outcomes — Usage Per Company",
+      "sourceTable": "20b",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "20c",
+      "file": "pulls/20c-appointment-outcomes-definitions.sql",
+      "humanName": "Appointment Outcomes — Outcome Definitions",
+      "sourceTable": "20c",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "21",
+      "file": "pulls/21-appointment-outcome-adoption.sql",
+      "humanName": "Appointment Outcomes — Adoption by Company (monthly)",
+      "sourceTable": "21",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "22",
+      "file": "pulls/22-outcome-usage-depth.sql",
+      "humanName": "Appointment Outcomes — Usage Depth & Custom Outcomes",
+      "sourceTable": "22a/22b/22c",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "23",
+      "file": "pulls/23-company-mrr.sql",
+      "humanName": "Company → Parent-Account MRR & Tenure",
+      "sourceTable": "23",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "24",
+      "file": "pulls/24-one-day-custom-outcome.sql",
+      "humanName": "Appointment Outcomes — One-Day Triers × Custom Outcome",
+      "sourceTable": "24",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "25",
+      "file": "pulls/25-enterprise-mrr-usage.sql",
+      "humanName": "Appointment Outcomes — Top-20 Enterprise MRR × Usage",
+      "sourceTable": "25",
+      "dialect": "sqlserver",
+      "runnable": false
+    }
+  ],
+  "docs": [
+    {
+      "file": "research/FINDINGS-appointment-outcomes.md",
+      "title": "Appointment Outcomes — Findings",
+      "kind": "findings"
+    }
+  ],
+  "presentations": [
+    {
+      "slug": "adoption-review",
+      "name": "Appointment Outcomes — Adoption Review",
+      "file": "presentations/adoption-review.deck.json",
+      "status": "ready"
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "checkpoints/session-checkpoint.md",
+      "updatedAt": "2026-07-16"
+    },
+    {
+      "file": "checkpoints/log.md",
+      "updatedAt": "2026-07-16"
+    }
+  ]
+}

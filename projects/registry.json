@@ -1,0 +1,251 @@
+{
+  "customers": [
+    {
+      "slug": "stonegrove",
+      "name": "StoneGrove",
+      "acculynx_account_number": "10748",
+      "status": "active",
+      "notes": null
+    }
+  ],
+  "features": [
+    {
+      "slug": "appointment-outcomes",
+      "name": "Appointment Outcomes",
+      "description": null,
+      "scope": "platform",
+      "released_on": "2026-03-25"
+    },
+    {
+      "slug": "material-and-labor-appointments",
+      "name": "Material & Labor Appointments",
+      "description": "Order-driven calendar events for crew labor and material deliveries, created from production orders.",
+      "scope": "platform",
+      "released_on": null
+    },
+    {
+      "slug": "supplier-integration",
+      "name": "Supplier Integration",
+      "description": null,
+      "scope": "customer-derived",
+      "released_on": null
+    },
+    {
+      "slug": "mobile-crew-app",
+      "name": "Mobile Crew App Completion",
+      "description": null,
+      "scope": "customer-derived",
+      "released_on": null
+    },
+    {
+      "slug": "order-sizing",
+      "name": "Order Sizing in Squares",
+      "description": null,
+      "scope": "customer-derived",
+      "released_on": null
+    },
+    {
+      "slug": "estimate-order-drift",
+      "name": "Estimate to Order Drift",
+      "description": null,
+      "scope": "customer-derived",
+      "released_on": null
+    }
+  ],
+  "customerLocations": [
+    {
+      "customer_slug": "stonegrove",
+      "name": "Guns N' Hoses",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Arrowhead",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "TEC-Hartford",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Colony-Atlanta",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Ace Pro",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "The Exterior Company",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Moss Roofing",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "A-R Roofing LLC",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "McClellands",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Bigfoot-Orlando",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Integrity",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Lifetime",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Golden Group",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Moss-Cincinnati",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Ridge Valley SWFL",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "A-R Commercial",
+      "in_scope": false,
+      "profiled": false,
+      "flagged": true,
+      "note": "single bulk-imported approval — excluded"
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "A-R St. Louis",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Ridge Valley Raleigh",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "TEC Western PA",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "Bigfoot",
+      "in_scope": true,
+      "profiled": true,
+      "flagged": false,
+      "note": null
+    },
+    {
+      "customer_slug": "stonegrove",
+      "name": "TEC Connecticut",
+      "in_scope": false,
+      "profiled": false,
+      "flagged": true,
+      "note": "89% anchors pre-2026 — stale"
+    }
+  ],
+  "projectFeatures": [
+    {
+      "project_slug": "stonegrove-production",
+      "feature_slug": "supplier-integration"
+    },
+    {
+      "project_slug": "stonegrove-production",
+      "feature_slug": "mobile-crew-app"
+    },
+    {
+      "project_slug": "stonegrove-production",
+      "feature_slug": "order-sizing"
+    },
+    {
+      "project_slug": "stonegrove-production",
+      "feature_slug": "estimate-order-drift"
+    },
+    {
+      "project_slug": "material-and-labor-appointment-investigation",
+      "feature_slug": "material-and-labor-appointments"
+    },
+    {
+      "project_slug": "appointment-outcomes",
+      "feature_slug": "appointment-outcomes"
+    }
+  ]
+}

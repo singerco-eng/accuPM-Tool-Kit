@@ -1,0 +1,3 @@
+kind,order_events,on_primary_sales_rep,on_sales_owner,on_ar_owner,on_other_user,job_had_no_rep_row,pct_on_primary_sales_rep
+labor,35488,35471,1164,191,13,0,100.0
+material,15951,15942,408,113,6,0,99.9

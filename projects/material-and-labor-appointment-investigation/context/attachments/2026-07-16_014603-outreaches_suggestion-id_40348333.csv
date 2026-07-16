@@ -1,0 +1,1 @@
+﻿id,parent_type,parent_id,prompt,created_at,updated_at,deactivated_at,expected_sent_at,response_count,mail_expected_send_count,mail_sent_count,mail_opened_count,mail_clicked_count,links.user.id,links.suggestion.id,links.forum.id,links.category.id,links.user.name,links.user.email_address,links.user.guid

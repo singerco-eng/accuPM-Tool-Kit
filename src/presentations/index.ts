@@ -1,0 +1,6 @@
+export { renderSlide } from './renderSlide'
+export { LAYOUT_META, layoutsForProject, type LayoutMeta } from './layoutRegistry'
+export type { FieldSpec, FieldOption } from './fieldSchema'
+export { SlideStage, type SlideStageProps } from './SlideStage'
+export { default as PresentationTemplateGalleryPage } from './PresentationTemplateGalleryPage'
+export * from './layouts'

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "s1-title",
+    "layout": "demo-title",
+    "props": {
+      "title": "StoneGrove Production Review",
+      "date": "Q3 2026"
+    }
+  },
+  {
+    "id": "s2-transition-goal",
+    "layout": "demo-transition",
+    "props": {
+      "label": "The goal",
+      "title": "Production KPIs across the roll-up",
+      "variant": "navy"
+    }
+  },
+  {
+    "id": "s3-rollup",
+    "layout": "demo-standard",
+    "props": {
+      "title": "One dashboard for 19 offices",
+      "body": "StoneGrove runs 19 companies on one AccuLynx account. A roll-up owner wants the same production numbers for every office, side by side: crew throughput, cycle time by trade, material margin per job, backlog aging, and churn.\n\nThe order record already holds the fields for all of it — approved and completed dates, crew start and end, labor and material marks, supplier invoices, crew names. What's missing is the data in those fields, not the product."
+    }
+  },
+  {
+    "id": "s4-kpi-readiness",
+    "layout": "data-table",
+    "props": {
+      "title": "Which KPIs work today",
+      "headers": ["Production KPI", "Who has it today", "What's blocking the rest"],
+      "rows": [
+        ["Mobilization (approved → on site)", "7 go-time offices", "5 offices approve at contract signing"],
+        ["Install cycle time (start → done)", "TEC · Moss · Ridge Valley · A-R", "9 offices mark ~0% complete"],
+        ["Schedule adherence", "TEC (same-day marks)", "marks missing or office-dated"],
+        ["Backlog aging", "nobody, cleanly", "\"complete\" is unreliable"],
+        ["Production churn (cancel / change)", "nobody", "no order-level cancel or history"]
+      ]
+    }
+  },
+  {
+    "id": "s5-transition-gap",
+    "layout": "demo-transition",
+    "props": {
+      "label": "The gap",
+      "title": "Why most aren't measurable yet",
+      "variant": "navy"
+    }
+  },
+  {
+    "id": "s6-recording",
+    "layout": "demo-standard",
+    "props": {
+      "title": "Each company records production differently",
+      "body": "Production can be recorded in four places: the Approved milestone, the order status, the mobile crew app, and job-level workflow statuses. Each company uses its own mix, so \"complete\" lands somewhere different at each one.\n\n- Labor completion is always marked by hand — there is no automatic path.\n- The crew app records completion in the field, but never writes it back to the order.\n- Each company's habit fits its business; it just isn't standardized across the account."
+    }
+  },
+  {
+    "id": "s7-labor-funnel",
+    "layout": "data-table",
+    "props": {
+      "title": "How each company records labor completion",
+      "headers": ["Company", "Labor orders", "Scheduled", "Complete", "Recorded in"],
+      "rows": [
+        ["TEC Western PA", "349", "87%", "74%", "Order status"],
+        ["Moss Roofing", "511", "79%", "64%", "Order status"],
+        ["Lifetime Roofing", "148", "100%", "0%", "Workflow stage"],
+        ["Golden Group", "45", "100%", "0%", "Workflow stage"],
+        ["Integrity Roofing", "274", "22%", "0%", "Barely in system"],
+        ["Guns N' Hoses", "1,436", "98%", "1.5%", "Crew app (field)"]
+      ]
+    }
+  },
+  {
+    "id": "s8-money",
+    "layout": "data-table",
+    "props": {
+      "title": "Material spend AccuLynx can't see",
+      "headers": ["Company", "Material value, no supplier attached"],
+      "rows": [
+        ["A-R Roofing", "$644K (350 orders)"],
+        ["Colony-Atlanta", "$529K (19 tickets)"],
+        ["Bigfoot", "$181K"],
+        ["A-R St. Louis", "$137K"],
+        ["Bigfoot-Orlando", "$95K"],
+        ["Five companies", "~$1.6M total, ~455 orders"]
+      ]
+    }
+  },
+  {
+    "id": "s9-gaps",
+    "layout": "demo-bullets",
+    "props": {
+      "title": "Product gaps that are ours",
+      "body": "- **An order can't be cancelled.** The job-level cancel was used once across 2,289 jobs. Is churn handled off-platform, or per order with nowhere to record it?\n- **A changed labor order keeps no history.** Reschedules, re-crews, and re-scopes aren't tracked; the change table holds about five days.\n- **A crew-app completion doesn't reach the order.** Guns N' Hoses already closes out 60% of its orders in the app — a ready pilot for bridging it.\n- **The order isn't linked to the estimate or worksheet.** 90% of worksheet amendments land after the crew has already started."
+    }
+  },
+  {
+    "id": "s10-transition-options",
+    "layout": "demo-transition",
+    "props": {
+      "label": "Options",
+      "title": "What we could do",
+      "variant": "green"
+    }
+  },
+  {
+    "id": "s11-actions",
+    "layout": "demo-bullets",
+    "props": {
+      "title": "Actions to consider",
+      "body": "- **Use the TEC offices as the reference** — they already run the process (same-day marks on 74–78% of labor).\n- **Lift specific offices with the scorecard** — it shows who to move and what each fix unlocks.\n- **Bridge the crew app to the order,** starting with Guns N' Hoses (60% already close out there).\n- **Give order-level cancellation and change a home,** once we confirm whether that churn is off-platform.\n- **Convert the 390 name-only orders, and take the open questions to HQ:** what to track, measure, and standardize."
+    }
+  }
+]

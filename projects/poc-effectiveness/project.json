@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "slug": "poc-effectiveness",
+  "name": "POC Effectiveness",
+  "kind": "feature",
+  "status": "active",
+  "narrative": "Meta-research project: does the toolkit accelerate PM research-to-presentation and teach the agentic process? Charter in docs/POC-CHARTER.md; evidence is the cross-project evals stream.",
+  "createdAt": "2026-07-16T00:00:00Z",
+  "updatedAt": "2026-07-16T00:00:00Z",
+  "features": [],
+  "datasets": [],
+  "pulls": [],
+  "docs": [
+    { "file": "research/BRIEF.md", "title": "Brief — the hypothesis and why it matters", "kind": "brief" },
+    { "file": "research/ANALYSIS-PLAN.md", "title": "Analysis plan — how effectiveness will be judged", "kind": "analysis-plan" }
+  ],
+  "presentations": [],
+  "connectors": [],
+  "context": [],
+  "checkpoints": [
+    { "file": "checkpoints/session-checkpoint.md", "updatedAt": "2026-07-16" },
+    { "file": "checkpoints/log.md", "updatedAt": "2026-07-16" }
+  ]
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "s1-title",
+    "layout": "demo-title",
+    "props": {
+      "title": "Material & Labor on the Sales Rep",
+      "date": "Impact Review · July 2026"
+    }
+  },
+  {
+    "id": "s2-frame",
+    "layout": "demo-standard",
+    "props": {
+      "title": "What happens today",
+      "body": "- Creating a material or labor order automatically creates a calendar appointment.\n- It always lands on the **primary sales rep's** calendar.\n- There's no way to send it to someone else or choose a different calendar.\n- It's built-in behavior, not a setting a customer can change."
+    }
+  },
+  {
+    "id": "s3-voice",
+    "layout": "data-quotes",
+    "props": {
+      "title": "And customers keep telling us",
+      "caption": "The same request, from dozens of companies, since 2016.",
+      "quotes": [
+        { "text": "Labor and Material Orders only appear on the Assigned Company Reps calendar.", "source": "Paramount HS" },
+        { "text": "This is causing the Company Rep's schedule to appear full.", "source": "Rooftastic" },
+        { "text": "The material deliveries syncing to Google block up the calendar.", "source": "Kolar Roofing" },
+        { "text": "Our sales reps get their calendars cluttered … our AI automations think those time slots are taken.", "source": "Desert Sky Roofing", "featured": true }
+      ]
+    }
+  },
+  {
+    "id": "s4-transition-data",
+    "layout": "demo-transition",
+    "props": {
+      "label": "The data",
+      "title": "What it does at scale",
+      "variant": "navy"
+    }
+  },
+  {
+    "id": "s5-flow",
+    "layout": "data-flow",
+    "props": {
+      "title": "The people who do the work never get the event",
+      "caption": "Where the work happens vs. whose calendar the appointment lands on.",
+      "sourcesLabel": "Who does the work",
+      "sources": [
+        { "label": "Install crews", "sublabel": "labor starts" },
+        { "label": "Production manager", "sublabel": "runs the schedule" },
+        { "label": "Material suppliers", "sublabel": "deliveries" }
+      ],
+      "targetLabel": "Whose calendar it lands on",
+      "targetName": "The primary sales rep",
+      "targetSublabel": "100% of appointments",
+      "takeaway": "Every material and labor appointment lands on the closer — no one else.",
+      "footnote": "June 2026, top 100 accounts by MRR."
+    }
+  },
+  {
+    "id": "s6-booking",
+    "layout": "data-booking-block",
+    "props": {
+      "title": "It blocks their real bookings",
+      "caption": "Most production events are all-day — they mark the rep Busy for the entire day.",
+      "bookingHeader": "Book time with Jordan",
+      "dayLabel": "Thursday, June 18",
+      "blocker": "Material delivery — all day (marked Busy)",
+      "slots": [
+        { "time": "9:00 AM", "state": "blocked" },
+        { "time": "11:00 AM", "state": "blocked" },
+        { "time": "1:00 PM", "state": "blocked" },
+        { "time": "3:00 PM", "state": "blocked" }
+      ],
+      "points": [
+        "86.6% of material & labor events are all-day — they block the whole day, not an hour.",
+        "On a synced calendar that reads as Busy — Calendly, Google, and AI schedulers skip it.",
+        "A connected rep loses ~7 whole workdays a month this way — about 1 in 3."
+      ],
+      "takeaway": "A production delivery quietly takes the rep off the market for the day.",
+      "footnote": "June 2026, top 100 accounts. 88.5% of synced production events are all-day; ~7.5 land on each connected rep."
+    }
+  },
+  {
+    "id": "s7-volume",
+    "layout": "data-month-grid",
+    "props": {
+      "title": "It piles up — everywhere, worst at the top",
+      "caption": "One rep at a large account — orange is a day carrying an auto-created material or labor event.",
+      "firstDayIndex": 1,
+      "daysInMonth": 30,
+      "prodDays": 15,
+      "apptDays": 4,
+      "takeaway": "51,386 in June — about 11 per rep, and 54% of it in your largest accounts.",
+      "footnote": "June 2026, top 100 accounts. Illustrative of a rep at one of the largest accounts; per-rep load is uniform, volume concentrates at the top."
+    }
+  },
+  {
+    "id": "s8-silent-killer",
+    "layout": "demo-standard",
+    "props": {
+      "title": "The silent killer of calendar sync",
+      "body": "- **Customers are moving to booking software.** Calendly, Google Appointments, and AI schedulers all read Free/Busy from the calendar sync.\n- **All-day production reads as Busy.** The booking tool skips those days — the appointment is never even offered to the customer.\n- **It fails silently.** No error, no alert; the rep just looks fully booked. Some disconnect the sync to escape it.\n- **We break it as adoption grows.** The more customers connect, the more this quietly erodes the integration we want them on."
+    }
+  },
+  {
+    "id": "s9-transition-fix",
+    "layout": "demo-transition",
+    "props": {
+      "label": "The fix",
+      "title": "Let users choose the calendar",
+      "variant": "navy"
+    }
+  },
+  {
+    "id": "s10-doing",
+    "layout": "demo-bullets",
+    "props": {
+      "title": "What we're doing",
+      "body": "- **The hard part is done:** an order can now carry a chosen calendar behind the scenes.\n- **What's left is the screens:** add a calendar picker to the labor and material scheduling pages.\n- **Nothing changes by default:** with no choice made, it still books the primary rep — exactly like today.\n- **Next up:** let production staff be added, and keep these events from blocking outside booking."
+    }
+  }
+]

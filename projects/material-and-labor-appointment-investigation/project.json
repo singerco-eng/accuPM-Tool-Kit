@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "slug": "material-and-labor-appointment-investigation",
+  "name": "Material and Labor Appointment Investigation",
+  "kind": "feature",
+  "status": "active",
+  "createdAt": "2026-07-16T01:49:58.020047+00:00",
+  "updatedAt": "2026-07-16T01:49:58.020047+00:00",
+  "feature": {
+    "slug": "material-and-labor-appointments"
+  },
+  "features": [],
+  "datasets": [
+    {
+      "displayName": "MRR band histogram (active accounts)",
+      "file": "analysis-outputs/01a-mrr-band-histogram.csv",
+      "tableName": "mlappt__mrr_band_histogram",
+      "grain": "one row per MRR band",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "Rep calendar clutter ratio (June 2026)",
+      "file": "analysis-outputs/03-rep-calendar-clutter-ratio.csv",
+      "tableName": "mlappt__clutter_ratio_jun2026",
+      "grain": "one row per enterprise rep calendar (>=5 June events)",
+      "source": "pull",
+      "trust": {},
+      "note": "Only non-aggregate CSV in this project: 535KB, ~4.5k rows. Query it via DuckDB (or grep for a specific rep/company) — never read the whole file into context."
+    },
+    {
+      "displayName": "Order-event attribution to primary rep (June 2026)",
+      "file": "analysis-outputs/04-primary-rep-attribution.csv",
+      "tableName": "mlappt__rep_attribution_jun2026",
+      "grain": "one row per material|labor",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "External calendar sync exposure (June 2026)",
+      "file": "analysis-outputs/06-calendar-sync-exposure.csv",
+      "tableName": "mlappt__sync_exposure_jun2026",
+      "grain": "single summary row",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "Order-created appointment volume (June 2026)",
+      "file": "analysis-outputs/02-order-created-appointments.csv",
+      "tableName": "mlappt__volume_jun2026",
+      "grain": "one row per material|labor",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "Production load per rep by account size",
+      "file": "analysis-outputs/07-production-load-by-size.csv",
+      "tableName": "mlappt__load_by_size",
+      "grain": "one row per seat tier",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "All-day production events (whole-day Busy)",
+      "file": "analysis-outputs/08-allday-production-events.csv",
+      "tableName": "mlappt__allday",
+      "grain": "single summary row",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "Connected rep external calendar composition",
+      "file": "analysis-outputs/09-connected-rep-calendar-composition.csv",
+      "tableName": "mlappt__connected_composition",
+      "grain": "single summary row",
+      "source": "pull",
+      "trust": {}
+    },
+    {
+      "displayName": "Sync-rate diagnostic (connected vs synced)",
+      "file": "analysis-outputs/00c-sync-rate-diagnostic.csv",
+      "tableName": "mlappt__sync_rate_diag",
+      "grain": "single summary row",
+      "source": "pull",
+      "trust": {
+        "directional_only": true
+      }
+    },
+    {
+      "displayName": "Legacy Google vs Nylas sync split",
+      "file": "analysis-outputs/00d-legacy-vs-nylas-split.csv",
+      "tableName": "mlappt__legacy_vs_nylas",
+      "grain": "single summary row",
+      "source": "pull",
+      "trust": {
+        "directional_only": true
+      }
+    }
+  ],
+  "pulls": [
+    {
+      "ordinal": "00",
+      "file": "pulls/00-diagnostic-calendar-system.sql",
+      "humanName": "Which calendar system is authoritative — new CalEvents vs legacy CalendarEvents (diagnostic)",
+      "sourceTable": "CalEvents / CalendarEvents / Calendars",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "00b",
+      "file": "pulls/00b-diagnostic-owner-mapping.sql",
+      "humanName": "New-system event → calendar-owner mapping candidates (diagnostic)",
+      "sourceTable": "CalEvents / CompanyUsers / CalSettings / vwJobSalesReps",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "00c",
+      "file": "pulls/00c-diagnostic-sync-rate.sql",
+      "humanName": "Sync rate — connection rate vs per-connected-rep completeness (diagnostic)",
+      "sourceTable": "CalNylasConnectedCalendars / CalEventNylasEvents / CalEventGoogleIDs / CompanyUsers",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "00d",
+      "file": "pulls/00d-diagnostic-legacy-vs-nylas.sql",
+      "humanName": "External sync split — legacy Google vs new Nylas (diagnostic)",
+      "sourceTable": "CalEventNylasEvents / CalEventGoogleIDs / CalNylasConnectedCalendars / CompanyUsers",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "01",
+      "file": "pulls/01-enterprise-accounts.sql",
+      "humanName": "Enterprise account universe (MRR spine)",
+      "sourceTable": "vwPCAMRRBillingSummary",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "02",
+      "file": "pulls/02-order-created-appointments.sql",
+      "humanName": "Order-created appointments — material vs labor (June 2026)",
+      "sourceTable": "OB_Order / CalEvents",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "03",
+      "file": "pulls/03-rep-calendar-clutter-ratio.sql",
+      "humanName": "Rep calendar clutter ratio (headline)",
+      "sourceTable": "CalEvents / Calendars",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "04",
+      "file": "pulls/04-primary-rep-attribution.sql",
+      "humanName": "Confirm: events land on the primary sales rep",
+      "sourceTable": "vwJobSalesReps / Calendars",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "05",
+      "file": "pulls/05-eventtype-profile.sql",
+      "humanName": "EventType code profile (diagnostic)",
+      "sourceTable": "CalEvents",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "06",
+      "file": "pulls/06-calendar-sync-exposure.sql",
+      "humanName": "Google/Outlook sync exposure (busy-blocking harm)",
+      "sourceTable": "CompanyUsers / CalNylas*",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "07",
+      "file": "pulls/07-production-load-by-size.sql",
+      "humanName": "Production load per rep, by account size (scale gradient)",
+      "sourceTable": "OB_Order / CalEvents / vwPCAMRRBillingSummary",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "08",
+      "file": "pulls/08-allday-production-events.sql",
+      "humanName": "All-day production events (whole-day Busy)",
+      "sourceTable": "OB_Order / CalEvents",
+      "dialect": "sqlserver",
+      "runnable": false
+    },
+    {
+      "ordinal": "09",
+      "file": "pulls/09-connected-rep-calendar-composition.sql",
+      "humanName": "Connected rep external calendar composition (% production)",
+      "sourceTable": "CalEvents / CalEventNylasEvents / CalEventGoogleIDs",
+      "dialect": "sqlserver",
+      "runnable": false
+    }
+  ],
+  "docs": [
+    {
+      "file": "research/ANALYSIS-PLAN.md",
+      "title": "Material & Labor Appointments — Analysis Plan",
+      "kind": "plan"
+    },
+    {
+      "file": "research/BRIEF-material-labor-appointments.md",
+      "title": "Material & Labor Appointments — Impact Brief",
+      "kind": "brief"
+    }
+  ],
+  "presentations": [
+    {
+      "slug": "impact-review",
+      "name": "Material & Labor Appointments — Impact Review",
+      "file": "presentations/impact-review.deck.json",
+      "status": "ready"
+    }
+  ],
+  "connectors": [
+    {
+      "connector": "linear",
+      "file": "connectors/linear/build-project-context.md",
+      "query": "project: Allow users to schedule Material & Labor appointments (PEX) + spec doc + issues",
+      "fetchedAt": "2026-07-16T00:00:00Z",
+      "freshness": "14d",
+      "note": "The BUILD project this research justifies; issue statuses drift, re-pull for live."
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "checkpoints/session-checkpoint.md",
+      "updatedAt": "2026-07-16"
+    },
+    {
+      "file": "checkpoints/log.md",
+      "updatedAt": "2026-07-16"
+    }
+  ],
+  "context": [
+    {
+      "file": "context/uservoice-summary.md",
+      "title": "UserVoice — the complaint, summarized",
+      "kind": "note",
+      "addedAt": "2026-07-16",
+      "note": "Agent-written index + key verbatims across the two UserVoice suggestions the PM exported. Read first."
+    },
+    {
+      "file": "context/attachments/2026-07-16_014445-suggestions_suggestion-id_48648254.csv",
+      "title": "UV 48648254 — suggestion record (Disable Production Events Sync)",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014445-feedback_suggestion-id_48648254.csv",
+      "title": "UV 48648254 — feedback records (6 verbatims)",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014445-comments_suggestion-id_48648254.csv",
+      "title": "UV 48648254 — public comments",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014446-status_updates_suggestion-id_48648254.csv",
+      "title": "UV 48648254 — status updates",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014445-suggestion_activity_entries_suggestion-id_48648254.csv",
+      "title": "UV 48648254 — activity log",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014602-suggestions_suggestion-id_40348333.csv",
+      "title": "UV 40348333 — suggestion record + merged children (14 votes)",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014602-feedback_suggestion-id_40348333.csv",
+      "title": "UV 40348333 — feedback records",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014601-comments_suggestion-id_40348333.csv",
+      "title": "UV 40348333 — public comments (11 verbatims)",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014602-status_updates_suggestion-id_40348333.csv",
+      "title": "UV 40348333 — status updates",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014602-internal_status_updates_suggestion-id_40348333.csv",
+      "title": "UV 40348333 — internal status (added to Product Signals)",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    },
+    {
+      "file": "context/attachments/2026-07-16_014601-suggestion_activity_entries_suggestion-id_40348333.csv",
+      "title": "UV 40348333 — activity log (merge history)",
+      "kind": "attachment",
+      "addedAt": "2026-07-16"
+    }
+  ]
+}
