@@ -130,6 +130,23 @@ discoverable and trustable:
    caveats (a directional Pendo number stays directional) — never launder cached external data into
    a hard fact.
 
+### Snapshot connectors (no API/MCP — human transport)
+
+Some sources (UserVoice) have no API or MCP server: the "fetch" is a **manual export a human
+hands to /intake**. The discipline is identical — provenance (`exportedAt` from the export's
+timestamp), freshness TTL, trust caveats, registration in `connectors[]` — only the transport
+differs. Two extra rules:
+
+- **Bulk org-wide snapshots get ONE source project.** `projects/uservoice/` is the pattern:
+  the scrubbed snapshot under `connectors/<name>/`, normalized derived datasets under
+  `analysis-outputs/` (e.g. `uv__ideas`, `uv__feedback`), loaded via a reusable script
+  (`tools/load-uservoice.mjs`). A refresh registers the new dated snapshot and marks the old
+  one `trust.stale`. Other projects take **derived slices** (filtered CSVs with provenance
+  naming the snapshot date) — never copies of the full corpus.
+- **Scrub at intake, standing policy: no email addresses in the repo.** Drop email columns AND
+  mask email-looking strings inside free text; drop untrusted columns (UserVoice's Account
+  Revenue) with a trust note naming the trusted alternative (source DB / `vwPCAMRRBillingSummary`).
+
 ## Query discipline
 
 `queries.json` (the workbench's saved analyses) is **agent-organized** — the app shows the

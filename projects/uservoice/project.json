@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "slug": "uservoice",
+  "name": "UserVoice Corpus",
+  "kind": "feature",
+  "status": "active",
+  "narrative": "Source project for the org-wide UserVoice snapshot (ideas + feedback records). Refreshed by manual export via tools/load-uservoice.mjs — the snapshot-connector pattern. Per-PM projects take derived slices from the uv__ tables, never copies of the full corpus.",
+  "createdAt": "2026-07-16T20:00:00.000Z",
+  "updatedAt": "2026-07-16T20:00:00.000Z",
+  "features": [],
+  "datasets": [
+    {
+      "displayName": "UserVoice Ideas",
+      "file": "analysis-outputs/uv-ideas.csv",
+      "tableName": "uv__ideas",
+      "grain": "one row per idea (4,638 ideas as of the 2026-07-16 snapshot): title, description, votes, voters, labels, status",
+      "source": "derived",
+      "trust": {
+        "directional_only": true,
+        "note": "Votes/voter counts are UserVoice-reported and directional. Account Revenue was dropped at intake (untrusted) — revenue-weight via the source DB (vwPCAMRRBillingSummary) instead."
+      }
+    },
+    {
+      "displayName": "UserVoice Feedback",
+      "file": "analysis-outputs/uv-feedback.csv",
+      "tableName": "uv__feedback",
+      "grain": "one row per captured feedback record (4,508 as of the 2026-07-16 snapshot): verbatim feedback text, user + account name, capture team, date",
+      "source": "derived",
+      "trust": {
+        "directional_only": true,
+        "note": "Voice-of-customer verbatims; email addresses scrubbed at intake. Large text file — query via DuckDB, never read whole."
+      }
+    }
+  ],
+  "pulls": [],
+  "docs": [],
+  "presentations": [],
+  "connectors": [
+    {
+      "connector": "uservoice",
+      "file": "connectors/uservoice/2026-07-16-suggestions.csv",
+      "query": "manual admin export — suggestions (full org corpus)",
+      "fetchedAt": "2026-07-16T19:49:22-05:00",
+      "freshness": "60d",
+      "trust": {
+        "directional_only": true,
+        "note": "Scrubbed at intake per AGENT-CONTRACT: 4 email-address columns + Account Revenue dropped. 32 of 37 export columns kept, original grain (19,343 rows)."
+      }
+    }
+  ],
+  "context": [],
+  "checkpoints": [
+    { "file": "checkpoints/session-checkpoint.md", "updatedAt": "2026-07-16" },
+    { "file": "checkpoints/log.md", "updatedAt": "2026-07-16" }
+  ]
+}

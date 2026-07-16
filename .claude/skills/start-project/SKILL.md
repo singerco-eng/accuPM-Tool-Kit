@@ -51,8 +51,11 @@ When the owner is onboarding a PM, pre-seed one project per PM from that PM's ow
 UserVoice/Pendo feedback before their first session:
 
 - Scaffold the project as above, in the PM's product area.
-- Cache their feedback data under `connectors/` (per the connector-cache doctrine) and file a
-  distilled context note about what's in it.
+- UserVoice slices come from the `projects/uservoice/` source project's derived tables:
+  filter `uv__ideas`/`uv__feedback` by Labels/Category for the PM's product area, write the
+  small slice CSV into the new project's `analysis-outputs/` with provenance naming the
+  snapshot date. Other feedback data (Pendo, …) caches under `connectors/` per the doctrine.
+  File a distilled context note about what's in the seed either way.
 - Write a **starter `research/BRIEF.md`** with 2-3 candidate questions the feedback suggests —
   questions only, phrased so the PM has to choose and sharpen one.
 - **NEVER pre-do the analysis.** No queries run, no findings drafted, no deck. The interesting

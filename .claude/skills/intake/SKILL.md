@@ -20,10 +20,16 @@ things over — filing is yours.
    - Pasted text, uploaded files, links → take them as given.
    - Zoom recording mentioned → pull the transcript via the Zoom connector
      (`search_meetings` / `get_meeting_assets`), don't ask the PM to export it.
-   - Data from any MCP connector (UserVoice, Pendo, Linear, …) → cache it under
+   - Data from any MCP connector (Pendo, Linear, …) → cache it under
      `projects/<slug>/connectors/<connector>/` per the connector-cache doctrine in
      `context/AGENT-CONTRACT.md`, and register it in `connectors[]` — connector data follows
-     that path, not `context/`. The rest of these steps cover PM-supplied material.
+     that path, not `context/`.
+   - **Org-wide snapshot exports** (a UserVoice suggestions export is the pattern — recognize
+     by shape/filename) → route to their SOURCE PROJECT via its loader
+     (`node tools/load-uservoice.mjs <export.csv>` → `projects/uservoice/`), not into the
+     requesting project's context. Then register the refresh per that project's CLAUDE.md
+     ritual. Project-specific extracts still go to the requesting project. The rest of these
+     steps cover PM-supplied material.
 
 2. **File the raw artifact** under `projects/<slug>/context/attachments/<filename>` —
    **verbatim, never edited**. The raw file is evidence; if it's ever disputed, this is what
