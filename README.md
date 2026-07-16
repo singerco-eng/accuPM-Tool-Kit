@@ -70,13 +70,6 @@ and run "Sync project" to load it. Concurrent editing of the same project across
 stated non-goal — git conflicts on the JSON files are the arbiter. Nothing sensitive belongs in
 the repo.
 
-## Notes
-
-- Raw source data extracts (the former `accu_data/` stash) are archived outside the repo at
-  `C:/Users/singe/accu_data_archive` (owner-held) — nothing in the app reads them.
-- The components in `src/components/` are app-internal. This repo previously published them as
-  an npm design-system library; that identity was retired 2026-07-16.
-
 ## Verification
 
 ```bash
